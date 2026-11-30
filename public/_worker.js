@@ -1950,7 +1950,7 @@ async function route(req,env){
    const profile = visualAsset.ok ? await visualAsset.json().catch(()=>({})) : {};
    if (match[2]) {
      const video = references.find(entry => entry.id === match[2]);
-     if (!video) return html(notFound({base,url:url.href}),404);
+     if (!video) return Response.redirect(`${base}/channels/partners/${encodeURIComponent(partner.id)}`,301);
      return partnerWatch({video:{...video,poster_url:profile.previews?.[video.id]?.thumbnail || ''},partner,base,url:url.href,env});
    }
    const localFeed = await loadLocalOfficialFeed(env, req);
