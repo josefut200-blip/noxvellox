@@ -1,4 +1,4 @@
-"""Sync public videos for listed publishers (20 each for Brazzers and BangBros)."""
+"""Sync public videos for listed publishers (32 each for Brazzers and BangBros)."""
 import json
 import re
 import time
@@ -9,7 +9,7 @@ from urllib.request import Request, urlopen
 
 DATA = Path("public/data")
 INDEX = DATA / "partner-videos.json"
-LIMITS = {"134363": 20, "1602229": 20}
+LIMITS = {"134363": 32, "1602229": 32}
 BLOCKED_TITLE = re.compile(r"\b(?:teen|underage|schoolgirl|school girl|barely legal|daughter|stepdaughter|stepsister|sister|incest|rape|forced|non[- ]consensual|unconscious|asleep|drugged)\b", re.I)
 
 
