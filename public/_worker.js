@@ -1078,8 +1078,11 @@ function watchPage({url,base,v,related,relatedCard=card,env}){
 
   const body=`<section class="wrap page-head" style="padding-bottom:10px"><div class="section-kicker">Noxvellox / ${esc(v.category)}</div></section><section class="wrap watch-layout"><div>${player}${sliderMarkup}<div class="watch-head"><h1>${esc(v.title)}</h1><div class="detail-row">${esc(v.category)}${v.duration_seconds?`  ·  ${duration(v.duration_seconds)}`:''}${v.resolution?`  ·  ${esc(v.resolution.toUpperCase())}`:''}${v.studio_name?`  ·  ${esc(v.studio_name)}`:''}${v.published_at?`  ·  ${esc(String(v.published_at).slice(0,10))}`:''}  ·  Provider: ${esc(v.provider)}</div>${desc}${nativeAdMarkup}<div class="notice player-help"><strong>Playback not working?</strong> ${v.embed_blocked?'The original provider limits this video to playback on its own site. Use the button in the player to open it there.':v.provider==='cloudflare-stream'?'This video uses a separately hosted Cloudflare Stream player. If unavailable, check encoding readiness, delivery permissions and billing in your Stream dashboard.':'This video is hosted by an independent provider. If it says "Video unavailable", playback cannot be fixed here. Report the broken listing to the publisher; do not click suspicious third-party ads.'}</div><p class="mini">Source: <a href="${esc(v.source_url)}" target="_blank" rel="noopener noreferrer">Original provider</a></p></div>${adSlot()}</div><aside><div class="section-head"><div><div class="section-kicker">Keep exploring</div><h2 style="font-size:24px">Related videos</h2></div></div><div class="video-grid" data-related-grid style="grid-template-columns:1fr">${related.length?related.map((item,index)=>`<div data-related-candidate${index>=4?' hidden':''}>${card(item)}</div>`).join(''):emptyMarkup}</div></aside></section>`;
   const canMark=Boolean(embed&&v.published_at&&isHttpsUrl(v.poster_url)&&Number(v.duration_seconds)>0);
+  const pageUrl=base+(v.official?'/official-watch/':'/watch/')+encodeURIComponent(v.slug||'');
+  const pageDescription=safeText(v.description||(v.official?'Official video listing: '+v.title+'. Playback availability is controlled by the original provider.':v.title+'. Watch authorized content with source attribution on Noxvellox.'),160);
+  const structured=canMark?publishedArticle(v,base):{'@context':'https://schema.org','@type':'WebPage',name:v.title,description:pageDescription,url:pageUrl,isPartOf:{'@type':'WebSite',name:SITE,url:base}};
   const viewTracker=v.official?'':'<script>document.addEventListener("DOMContentLoaded",function(){const slug='+JSON.stringify(String(v.slug||''))+';const key="noxvellox-view:"+slug;const record=function(){try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,"yes")}catch{}fetch("/api/record-view",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({slug:slug}),keepalive:true}).catch(function(){})};const gate=document.querySelector("[data-age-gate]");if(gate){gate.querySelector("[data-age-confirm]")?.addEventListener("click",record,{once:true})}else record()},{once:true})</script>';
-  return shell({title:`${v.title} | Noxvellox`,description:(v.official?`Official video listing: ${v.title}. Check the original provider for playback availability.`:(v.description||`${v.title}. Watch authorized content with source attribution on Noxvellox.`)).slice(0,160),base,url,body:body+viewTracker,preview:poster,structured:canMark?publishedArticle(v,base):undefined,ogType:'video.other'});
+  return shell({title:safeText(v.title,85)+' | Noxvellox',description:pageDescription,base,url,canonical:pageUrl,body:body+viewTracker,preview:poster,structured,ogType:'video.other'});
 }
 function staticPage({name,url,base,contact}){
   let title='',content='',cta='/videos',ctaLabel='Explore videos';
@@ -1765,20 +1768,26 @@ async function partnerWatch({video, partner, url, base, env}) {
       }
     } catch { /* The original viewing page stays available when the embed API is offline. */ }
   }
-  const thumb = isHttpsUrl(video.poster_url) && new URL(video.poster_url).hostname.endsWith('.phncdn.com')
-    ? '<img src="'+esc(video.poster_url)+'" alt="">' : '';
+  const title = safeText(video.title, 85) || 'Official video listing';
+  const pageTitle = title + ' | ' + partner.name + ' | Noxvellox';
+  const description = ('Browse ' + title + ' from ' + partner.name + '. View the official publisher listing and playback availability on Noxvellox.').slice(0,160);
+  const canonical = base + partnerPath(partner) + '/video/' + encodeURIComponent(video.id);
+  const structured = {'@context':'https://schema.org','@type':'WebPage',name:title,description,url:canonical,isPartOf:{'@type':'WebSite',name:SITE,url:base}};
+  const poster = isHttpsUrl(video.poster_url) && new URL(video.poster_url).hostname.endsWith('.phncdn.com') ? video.poster_url : '';
+  const thumb = poster ? '<img src="'+esc(poster)+'" alt="'+esc(title+' thumbnail')+'">' : '';
   const body = '<link rel="stylesheet" href="/assets/partner-profile.css"><article class="partner-profile">'+
     '<nav class="partner-nav"><a href="'+partnerPath(partner)+'">← '+esc(partner.name)+'</a></nav>'+
     '<a class="partner-original" href="'+esc(source)+'">'+thumb+'<strong>Watch on Pornhub ↗</strong></a>'+
-    '<h1>'+esc(video.title)+'</h1><a href="'+partnerPath(partner)+'#partner-videos">More videos from '+esc(partner.name)+'</a></article>';
-  return html(shell({base,url,title:video.title + ' | Noxvellox',description:'View this listing from ' + partner.name,body}));
+    '<h1>'+esc(title)+'</h1><p>Official publisher listing. Playback is available here only when the publisher permits embedding.</p>'+
+    '<a href="'+partnerPath(partner)+'#partner-videos">More videos from '+esc(partner.name)+'</a></article>';
+  return html(shell({base,url,title:pageTitle,description,canonical,structured,preview:poster||undefined,body}));
 }
 
 function partnerProfilePage({partner, localFeed, references, profile, base, url}) {
   const name = esc(partner.name);
-  const description = 'Browse videos and publisher information for ' + partner.name + ' on Noxvellox.';
+  let description = 'Browse official public video listings from ' + partner.name + ' on Noxvellox.';
   const safeImage = src => isHttpsUrl(src) && new URL(src).hostname.endsWith('.phncdn.com');
-  const image = (src, lazy = true) => safeImage(src) ? '<img src="' + esc(src) + '" alt="" ' +
+  const image = (src, lazy = true, alt = partner.name + ' image') => safeImage(src) ? '<img src="' + esc(src) + '" alt="' + esc(alt) + '" ' +
     (lazy ? 'loading="lazy"' : 'fetchpriority="high"') + ' decoding="async">' : '';
   const videos = new Map();
   for (const v of references) videos.set(v.id,{...v,href:partnerPath(partner) + '/video/' + v.id});
@@ -1790,27 +1799,28 @@ function partnerProfilePage({partner, localFeed, references, profile, base, url}
     const preview = profile.previews?.[v.id] || {};
     const durationLabel = preview.duration || (v.duration_seconds ? duration(v.duration_seconds) : '');
     return '<a class="partner-clip" href="'+esc(v.href)+'"><span class="partner-thumb"><span aria-hidden="true">▶</span>'+
-      image(preview.thumbnail || v.poster_url)+(durationLabel ? '<small>'+esc(durationLabel)+'</small>' : '')+
+      image(preview.thumbnail || v.poster_url,true,v.title + " thumbnail")+(durationLabel ? '<small>'+esc(durationLabel)+'</small>' : '')+
       '</span><strong>'+esc(v.title)+'</strong><small>'+esc(preview.channel || partner.name)+'</small></a>';
   };
   const stats = Object.entries(profile.stats || {}).filter(([k,v]) => ['subscribers','videos','views'].includes(k) && /^\d{1,16}$/.test(v))
     .map(([label,value]) => Number(value).toLocaleString('en-US')+' '+label).join(' · ');
   const items = [...videos.values()];
+  description = ('Browse ' + items.length + ' public video listings from ' + partner.name + ' on Noxvellox. Follow links to the official publisher; playback appears only when supported.').slice(0,160);
   const grid = list => '<div class="partner-clips">'+list.map(clip).join('')+'</div>';
   const strip = (label, link) => '<header class="partner-strip"><h2>'+label+'</h2><a href="'+esc(link)+'">View all ↗</a></header>';
   const tiles = (label, key, path) => {
     const cards = (profile[key] || []).filter(x=>isHttpsUrl(x.url) && new URL(x.url).hostname === 'www.pornhub.com');
     if (!cards.length) return '';
     return '<section class="partner-block" id="partner-'+key+'">'+strip(label,partner.url+path)+
-      '<div class="partner-tiles">'+cards.map(x=>'<a class="partner-tile" href="'+esc(x.url)+'">'+image(x.image)+
+      '<div class="partner-tiles">'+cards.map(x=>'<a class="partner-tile" href="'+esc(x.url)+'">'+image(x.image,true,x.name + ' image')+
         '<span>'+esc(x.name)+'</span></a>').join('')+'</div></section>';
   };
   const nav = [['Videos','videos'],['Channels','channels'],['Photos','photos'],['Playlists','playlists']]
     .filter(([,key])=>key==='videos' || profile[key]?.length)
     .map(([label,key])=>'<a href="#partner-'+key+'">'+label+'</a>').join('');
   const body = '<link rel="stylesheet" href="/assets/partner-profile.css"><article class="partner-profile">'+
-    '<header class="partner-cover" id="partner-featured">'+image(profile.cover,false)+'<div class="partner-badge">'+
-    (image(profile.avatar,false) || esc(partner.name.slice(0,2)))+'</div><div><h1>'+name+'</h1>'+
+    '<header class="partner-cover" id="partner-featured">'+image(profile.cover,false,partner.name + ' cover image')+'<div class="partner-badge">'+
+    (image(profile.avatar,false,partner.name + ' avatar') || esc(partner.name.slice(0,2)))+'</div><div><h1>'+name+'</h1>'+
     (profile.location ? '<p>'+esc(profile.location)+'</p>' : '')+'<p>'+(stats ? esc(stats)+' on Pornhub' : items.length+' videos on Noxvellox')+'</p></div></header>'+
     '<nav class="partner-nav" aria-label="Partner profile"><a href="#partner-featured">Featured</a>'+nav+
     '<button class="partner-follow" type="button" data-follow-channel="partner-'+esc(partner.id)+'" aria-pressed="false">Follow channel</button></nav><div class="partner-columns"><div>'+
@@ -1819,7 +1829,7 @@ function partnerProfilePage({partner, localFeed, references, profile, base, url}
     '</section></div><aside class="partner-side"><section class="partner-block"><h2>About '+name+'</h2><p>'+esc(description)+'</p>'+
     '<a href="'+esc(partner.url)+'">Publisher profile on Pornhub ↗</a></section>'+tiles('Photos','photos','/photos')+
     tiles('Playlists','playlists','/playlists')+'</aside></div>'+adSlot('partner-footer')+'</article>';
-  return shell({base,url,title:partner.name+' | Content partners | Noxvellox',description,body});
+  return shell({base,url,title:partner.name+' videos | Official publisher listings | Noxvellox',description,body});
 }
 
 const isD1QuotaError=error=>/D1_ERROR|free tier daily row read limit|daily row read limit|exceeded.*row read/i.test(String(error?.message||error));
