@@ -1,4 +1,4 @@
-"""Sync the latest twelve public video links per listed publisher."""
+"""Sync public videos for listed publishers (20 each for Brazzers and BangBros)."""
 import json
 import re
 import time
@@ -9,11 +9,14 @@ from urllib.request import Request, urlopen
 
 DATA = Path("public/data")
 INDEX = DATA / "partner-videos.json"
+LIMITS = {"134363": 20, "1602229": 20}
+BLOCKED_TITLE = re.compile(r"\b(?:teen|underage|schoolgirl|school girl|barely legal|daughter|stepdaughter|stepsister|sister|incest|rape|forced|non[- ]consensual|unconscious|asleep|drugged)\b", re.I)
 
 
 class Videos(HTMLParser):
-    def __init__(self):
+    def __init__(self, limit=12):
         super().__init__()
+        self.limit = limit
         self.depth = 0
         self.found_grid = False
         self.key = ""
@@ -31,11 +34,11 @@ class Videos(HTMLParser):
         if tag != "a" or not re.fullmatch(r"[a-z0-9]{8,24}", self.key):
             return
         url = urlsplit(urljoin("https://www.pornhub.com", attrs.get("href") or ""))
-        title = (attrs.get("title") or attrs.get("data-title") or "").strip()
+        title = (attrs.get("data-title") or attrs.get("title") or "").strip()
         if (url.hostname in {"pt.pornhub.com", "www.pornhub.com", "pornhub.com"}
                 and url.path == "/view_video.php"
                 and parse_qs(url.query).get("viewkey") == [self.key]
-                and title and len(self.rows) < 12):
+                and title and not BLOCKED_TITLE.search(title) and len(self.rows) < self.limit):
             self.rows[self.key] = {"id": self.key, "title": title[:300]}
 
     def handle_endtag(self, tag):
@@ -52,7 +55,7 @@ def fetch(partner):
         if urlsplit(response.url).path.rstrip("/") != urlsplit(url).path:
             raise ValueError("redirected away from publisher")
         raw = response.read(4000001)
-    parser = Videos()
+    parser = Videos(LIMITS.get(partner["id"], 12))
     parser.feed(raw.decode("utf-8"))
     parser.close()
     if len(raw) > 4000000 or not parser.found_grid or parser.depth:
