@@ -444,7 +444,7 @@
     media.addEventListener(isVideo?'loadeddata':'load',loaded,{once:true});
     media.addEventListener('error',()=>{media.remove();wrap?.classList.remove('cover-loaded')},{once:true});
     if(isVideo){media.muted=true;media.play().catch(()=>{});if(media.readyState>=2)loaded()}
-    else if(media.complete){if(media.naturalWidth>0)loaded();else media.remove()}
+    else if(media.complete&&media.naturalWidth>0)loaded()
   });
   setupCoverImages();
   const BANNER_IMAGE_FALLBACK='/assets/banner-fallback.svg';
@@ -460,7 +460,7 @@
       img.addEventListener('error',()=>{img.dataset.imageError='yes'},{once:true});
     };
     img.addEventListener('error',fail,{once:true});
-    if(img.complete&&img.naturalWidth===0)fail();
+    if(img.complete&&img.naturalWidth===0&&img.loading!=='lazy')fail();
   });
   const followKey='noxvellox-followed-channels';
   const readFollowed=()=>{try{return JSON.parse(localStorage.getItem(followKey)||'[]')}catch{return[]}};
