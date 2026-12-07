@@ -1,8 +1,8 @@
 {
   "stats": {
-    "subscribers": "40151",
-    "videos": "2195",
-    "views": "22372136"
+    "subscribers": "40153",
+    "videos": "2216",
+    "views": "22401034"
   },
   "cover": "https://ei.phncdn.com/pics/users/088/799/592/cover1581607869/(m=eRSa4qFxcWaAb)(mh=6GWIOfBMst-oQdqN)1323x270.jpg",
   "avatar": "https://ei.phncdn.com/pics/users/088/799/592/avatar1581607955/(m=ewILGCjadOf)(mh=IZnssqLfqAJjvZ7p)200x200.jpg",
@@ -43,63 +43,63 @@
   ],
   "playlists": [],
   "previews": {
-    "6b1421df354b7": {
-      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/05/71689035/original_71689035.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:12?hash=eee55pM6604KthWWumpewKPx7W8=&validto=1796653549",
-      "duration": "0:30",
+    "6b16c0b0bd2cf": {
+      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/07/71924005/original_71924005.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:5.9?hash=JLcFkzxFjc26dTkMLYMrpb76T68=&validto=1796750002",
+      "duration": "0:15",
       "channel": "MoneyShotMe"
     },
-    "6b1421dd3ab3a": {
-      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/05/71689025/original_71689025.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:12?hash=J7CQU5mFoef77EJcpgRNfFE8CV4=&validto=1796653549",
-      "duration": "0:30",
+    "6b16c0aecabb2": {
+      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/07/71923995/original_71923995.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:9.9?hash=KwYCHQy8LqWLCn6EHU6IeKGhinA=&validto=1796750079",
+      "duration": "0:15",
       "channel": "MoneyShotMe"
     },
-    "6b14188900a27": {
-      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/05/71687095/original_71687095.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:690?hash=Cywyf004fRcBgcy9cbYSh3rsETg=&validto=1796653549",
+    "6b16c0ac65150": {
+      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/07/71923985/original_71923985.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:9.9?hash=Ll-oG9k38pMPFJZYbObmoCv3u6w=&validto=1796750114",
+      "duration": "0:15",
+      "channel": "MoneyShotMe"
+    },
+    "6b16b517a86bd": {
+      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/07/71918035/original_71918035.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:255?hash=-Y54QVy7Q711IevLPtbJriBbuyw=&validto=1796750002",
+      "duration": "8:01",
+      "channel": "MoneyShotMe"
+    },
+    "6b16b36aab66e": {
+      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/07/71917625/original_71917625.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:570?hash=NH_ITgfAqmZiqVwu5igE6ObinQ8=&validto=1796750002",
       "duration": "16:00",
       "channel": "MoneyShotMe"
     },
-    "6b1418863aa13": {
-      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/05/71687085/original_71687085.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:690?hash=eHYmSKt-_oPSDYAk1n1t8iADxB8=&validto=1796653549",
+    "6b16b36617ced": {
+      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/07/71917615/original_71917615.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:390?hash=oEVT_TyWytVxi8xRLTviDZe5wB8=&validto=1796749213",
       "duration": "16:00",
       "channel": "MoneyShotMe"
     },
-    "6b141975e7607": {
-      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/05/71687285/original_71687285.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:345?hash=bHNi7yeCe1BRFMxSNH_s6HaIzKc=&validto=1796653549",
+    "6b15725c96af9": {
+      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/06/71813765/original_71813765.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:1.9?hash=FKnoUJ1jTCjBWOVGBr3Fz6rE83I=&validto=1796749691",
+      "duration": "0:15",
+      "channel": "MoneyShotMe"
+    },
+    "6b15725b48854": {
+      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/06/71813755/original_71813755.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:5.9?hash=AnXqYRDTV2Lpfm8ZF6R0hu5EKJ0=&validto=1796749691",
+      "duration": "0:15",
+      "channel": "MoneyShotMe"
+    },
+    "6b157256e7820": {
+      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/06/71813745/original_71813745.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:10.9?hash=X-hZmTZm5pvxRG3BLXlAREypodw=&validto=1796750061",
+      "duration": "0:15",
+      "channel": "MoneyShotMe"
+    },
+    "6b155e50157f1": {
+      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/06/71806455/original_71806455.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:315?hash=y67gbqnNhnH-tTPwWIMpXJG7gM0=&validto=1796750061",
       "duration": "8:00",
       "channel": "MoneyShotMe"
     },
-    "6b1419744805a": {
-      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/05/71687275/original_71687275.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:345?hash=a92HCBtRsrselveA96e1oZOtYh4=&validto=1796653549",
+    "6b155e4c2a174": {
+      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/06/71806395/original_71806395.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:315?hash=NYSmzo83J9Sq74NaPsuf6kBStPI=&validto=1796750061",
       "duration": "8:00",
       "channel": "MoneyShotMe"
     },
-    "6b13169cb8e01": {
-      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/04/71602105/original_71602105.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:34?hash=VeNQ05dm2L4v-DbADT8OGjC-33M=&validto=1796653549",
-      "duration": "1:00",
-      "channel": "Cum Bizz"
-    },
-    "6b13165222f41": {
-      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/04/71602065/original_71602065.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:1?hash=YO1JsdWAzEyu9jzQIasDYIHOoiE=&validto=1796653235",
-      "duration": "1:00",
-      "channel": "Cum Bizz"
-    },
-    "6b1316135f83d": {
-      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/04/71601945/original_71601945.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:10?hash=0BZr9lAuqDoQXhk-_Y-gXQUfzj0=&validto=1796653235",
-      "duration": "1:00",
-      "channel": "Cum Bizz"
-    },
-    "6b129b2f3d134": {
-      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/04/71562755/original_71562755.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:15?hash=oJdEFEvUj0dL6Ax6ERmhICHw0Lo=&validto=1796653549",
-      "duration": "0:30",
-      "channel": "MoneyShotMe"
-    },
-    "6b129b30a47a4": {
-      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/04/71562765/original_71562765.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:6?hash=Rj3JIHNKsHeG4WVSjb6v8Vc8zi4=&validto=1796653549",
-      "duration": "0:30",
-      "channel": "MoneyShotMe"
-    },
-    "6b12827c70b96": {
-      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/04/71552405/original_71552405.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:195?hash=jjOi9ARH6HqRyxP4mlAwnS1Lzeo=&validto=1796653246",
+    "6b155e4e26cc5": {
+      "thumbnail": "https://pix-cdn77.phncdn.com/c6531/videos/202612/06/71806425/original_71806425.mp4/plain/ex:1:no/bg:0:0:0/rs:fit:320:180/vts:345?hash=n_PwVdFGoLtRNLiOiOLWHutTX2Q=&validto=1796750061",
       "duration": "8:00",
       "channel": "MoneyShotMe"
     }
